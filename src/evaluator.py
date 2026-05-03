@@ -1,28 +1,33 @@
-from typing import List
+from collections import Counter
 
 
 def evaluate_routes(customers: dict, vehicles: list, routes: list, distances: dict, scenario_name: str, algorithm_name: str, runtime_sec: float) -> dict:
     depot_id = "D0"
     all_customers = {cid for cid in customers.keys() if cid != depot_id}
-    visited = set()
+    visit_counts = Counter()
     total_distance = 0.0
     time_window_violations = 0
-    capacity_feasible = len(routes) <= len(vehicles)
+    capacity_violations = 0
+    vehicle_time_violations = 0
+    invalid_customer_visits = 0
+    max_route_load = 0.0
 
     for route_index, route in enumerate(routes):
         if len(route) <= 2:
             continue
 
         vehicle = vehicles[route_index] if route_index < len(vehicles) else None
-        vehicle_start_time = vehicle["start_time"] if vehicle is not None else 0.0
-        vehicle_capacity = float(vehicle["capacity"]) if vehicle is not None else 0.0
+        current_time = float(vehicle["start_time"]) if vehicle else 0.0
         route_load = 0.0
-        current_time = vehicle_start_time
 
         for prev, curr in zip(route[:-1], route[1:]):
-            segment = distances[(prev, curr)]
+            segment = distances.get((prev, curr), 0.0)
             total_distance += segment
             if curr == depot_id:
+                current_time += segment
+                continue
+            if curr not in customers:
+                invalid_customer_visits += 1
                 current_time += segment
                 continue
 
@@ -35,16 +40,24 @@ def evaluate_routes(customers: dict, vehicles: list, routes: list, distances: di
             waiting = max(0.0, tw_start - arrival)
             service_time = float(customers[curr]["service_time"])
             current_time = arrival + waiting + service_time
-            visited.add(curr)
+            visit_counts[curr] += 1
 
-        if vehicle is None or route_load > vehicle_capacity:
-            capacity_feasible = False
+        max_route_load = max(max_route_load, route_load)
+        if vehicle is None or route_load > float(vehicle["capacity"]):
+            capacity_violations += 1
+        if vehicle is not None and current_time > float(vehicle["end_time"]):
+            vehicle_time_violations += 1
 
-    unvisited_customers = len(all_customers - visited)
+    visited_customers = set(visit_counts.keys())
+    duplicate_customer_visits = sum(count - 1 for count in visit_counts.values() if count > 1)
+    unvisited_customers = len(all_customers - visited_customers)
     used_vehicles = sum(1 for route in routes if len(route) > 2)
+    vehicle_count_feasible = used_vehicles <= len(vehicles)
+    route_integrity_feasible = invalid_customer_visits == 0 and duplicate_customer_visits == 0 and vehicle_count_feasible
     served_all = unvisited_customers == 0
-    strict_feasible = served_all and capacity_feasible and time_window_violations == 0
-    feasible = served_all and capacity_feasible
+    capacity_feasible = capacity_violations == 0
+    feasible = served_all and capacity_feasible and route_integrity_feasible
+    strict_feasible = feasible and time_window_violations == 0 and vehicle_time_violations == 0
 
     return {
         "scenario": scenario_name,
@@ -58,5 +71,10 @@ def evaluate_routes(customers: dict, vehicles: list, routes: list, distances: di
         "strict_feasible": strict_feasible,
         "feasible": feasible,
         "runtime_sec": round(runtime_sec, 4),
+        "capacity_violations": capacity_violations,
+        "vehicle_time_violations": vehicle_time_violations,
+        "invalid_customer_visits": invalid_customer_visits,
+        "duplicate_customer_visits": duplicate_customer_visits,
+        "max_route_load": round(max_route_load, 2),
         "routes": routes,
     }

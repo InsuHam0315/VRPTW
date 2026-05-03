@@ -39,8 +39,11 @@ python3 src/run_experiment.py --scenario all
 - `used_vehicles`: 실제 사용된 차량 수.
 - `time_window_violations`: 시간창을 위반한 방문 횟수.
 - `unvisited_customers`: 방문하지 못한 고객 수.
+- `served_all`: 모든 고객을 최소 1회 이상 방문했는지 여부.
+- `capacity_feasible`: 각 차량 경로의 적재량이 해당 차량 용량 이하인지 여부.
+- `strict_feasible`: 모든 고객 방문, 용량 준수, 시간창 위반 0건, 차량 운행 종료시간 준수를 모두 만족하는지 여부.
+- `feasible`: 모든 고객 방문과 차량 용량 준수를 만족하는지 여부. 시간창 위반은 `time_window_violations`와 `strict_feasible`로 별도 해석한다.
 - `runtime_sec`: 알고리즘 실행 시간.
-- `feasible`: 모든 고객이 방문되고 시간창 위반이 없는 경우.
 
 ## 논문에서 결과 해석 시 주의 표현
 
