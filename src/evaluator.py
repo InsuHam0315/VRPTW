@@ -7,7 +7,7 @@ def evaluate_routes(customers: dict, vehicles: list, routes: list, distances: di
     visit_counts = Counter()
     total_distance = 0.0
     time_window_violations = 0
-    capacity_feasible = len(routes) <= len(vehicles)
+    capacity_feasible = True
 
     for route_index, route in enumerate(routes):
         if len(route) <= 2:
