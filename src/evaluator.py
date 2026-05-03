@@ -40,10 +40,8 @@ def evaluate_routes(customers: dict, vehicles: list, routes: list, distances: di
         if vehicle is None or route_load > vehicle_capacity:
             capacity_feasible = False
 
-        if vehicle is None or route_load > vehicle_capacity:
-            capacity_feasible = False
-
-    unvisited_customers = len(all_customers - visited)
+    visited_customers = set(visit_counts.keys())
+    unvisited_customers = len(all_customers - visited_customers)
     used_vehicles = sum(1 for route in routes if len(route) > 2)
     served_all = unvisited_customers == 0
     strict_feasible = served_all and capacity_feasible and time_window_violations == 0
