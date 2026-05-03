@@ -1,4 +1,4 @@
 vehicle_id,capacity,start_time,end_time
-V1,8,0,600
-V2,8,0,600
-V3,8,0,600
+V1,10,0,600
+V2,10,0,600
+V3,10,0,600

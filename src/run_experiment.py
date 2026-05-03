@@ -49,8 +49,11 @@ def run_scenario(scenario_name: str, data_paths: dict, output_dir: str) -> tuple
             "used_vehicles": evaluation["used_vehicles"],
             "time_window_violations": evaluation["time_window_violations"],
             "unvisited_customers": evaluation["unvisited_customers"],
-            "runtime_sec": evaluation["runtime_sec"],
+            "served_all": evaluation["served_all"],
+            "capacity_feasible": evaluation["capacity_feasible"],
+            "strict_feasible": evaluation["strict_feasible"],
             "feasible": evaluation["feasible"],
+            "runtime_sec": evaluation["runtime_sec"],
         })
         routes_summary[algorithm_name] = routes
 

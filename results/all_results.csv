@@ -1,7 +1,7 @@
-scenario,algorithm,total_distance,used_vehicles,time_window_violations,unvisited_customers,runtime_sec,feasible
-a,Nearest Neighbor,381.75,3,0,1,0.0001,False
-a,Clarke-Wright Savings,314.11,3,0,2,0.0002,False
-a,Proposed Constraint-aware Heuristic,388.64,3,0,1,0.0002,False
-b,Nearest Neighbor,381.75,3,4,1,0.0,False
-b,Clarke-Wright Savings,314.11,3,1,2,0.0001,False
-b,Proposed Constraint-aware Heuristic,419.08,3,1,1,0.0001,False
+scenario,algorithm,total_distance,used_vehicles,time_window_violations,unvisited_customers,served_all,capacity_feasible,strict_feasible,feasible,runtime_sec
+a,Nearest Neighbor,411.63,3,1,0,True,True,False,True,0.0001
+a,Clarke-Wright Savings,372.25,3,0,0,True,True,True,True,0.0001
+a,Proposed Constraint-aware Heuristic,420.59,3,0,0,True,True,True,True,0.0002
+b,Nearest Neighbor,411.63,3,3,0,True,True,False,True,0.0001
+b,Clarke-Wright Savings,372.25,3,3,0,True,True,False,True,0.0001
+b,Proposed Constraint-aware Heuristic,420.59,3,0,0,True,True,True,True,0.0002
