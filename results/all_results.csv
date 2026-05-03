@@ -3,5 +3,5 @@ a,Nearest Neighbor,411.63,3,1,0,True,True,False,True,0.0
 a,Clarke-Wright Savings,372.25,3,0,0,True,True,True,True,0.0001
 a,Proposed Constraint-aware Heuristic,420.59,3,0,0,True,True,True,True,0.0001
 b,Nearest Neighbor,411.63,3,3,0,True,True,False,True,0.0
-b,Clarke-Wright Savings,372.25,3,3,0,True,True,False,True,0.0001
+b,Clarke-Wright Savings,372.25,3,3,0,True,True,False,True,0.0
 b,Proposed Constraint-aware Heuristic,420.59,3,0,0,True,True,True,True,0.0001
